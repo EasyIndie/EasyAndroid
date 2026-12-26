@@ -191,7 +191,23 @@ bash tools/store-preflight.sh <version> --target play
 6. 上传 `.aab` 到**内部测试**轨道,先自己装一遍
 7. 逐级 promoted:closed → open → production
 
-### 3.4 Android TV 轨道
+### 3.4 双渠道签名与 2026 平台规则
+
+如果同一个包名既在 Google Play 发布、又通过 GitHub Release 直接分发 APK，跨渠道覆盖升级
+取决于**应用签名证书一致**，而不是上传密钥一致：
+
+- Play App Signing 下，`upload key` 只签上传的 AAB，可单独重置；Google 用 `app signing key`
+  签最终下发 APK。新 App 默认还会加入 Google 生成的 quantum-ready hybrid signing。
+- 想让 GitHub APK 与 Play 版本互覆盖：把本地应用签名密钥提供给 Play 作 app signing key，
+  并另设独立 upload key；或者在 Play Console 下载 Play 签名的 universal APK 作为其他渠道
+  产物（会失去本地自签 APK 的能力）。
+- 如果不需要互覆盖，可拆成不同 `applicationId`，但数据与更新链独立。
+- Play 校验产物时用 EasyRelease Android 的 `expected_apk_sha256` /
+  `expected_aab_sha256` 分别锁两把证书；发布规则、VPN 组织账号、target API 36、
+  16 KB page size 与 Android Developer Verification 见
+  [`EasyRelease/docs/platform-requirements.md`](https://github.com/EasyIndie/EasyRelease/blob/main/docs/platform-requirements.md)。
+
+### 3.5 Android TV 轨道
 
 TV 应用的清单需要三件套(见 docs/06「让一个 APK 同时上 TV 和 VR」):
 
