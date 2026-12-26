@@ -206,6 +206,9 @@ bash tools/store-preflight.sh <version> --target play
   `expected_aab_sha256` 分别锁两把证书；发布规则、VPN 组织账号、target API 36、
   16 KB page size 与 Android Developer Verification 见
   [`EasyRelease/docs/platform-requirements.md`](https://github.com/EasyIndie/EasyRelease/blob/main/docs/platform-requirements.md)。
+- 只读 Play versionCode 查询可用 EasyRelease `play-version`；离线商店文案/图片校验可用
+  `store-readiness`（不联网、不上传），用法见
+  [`EasyRelease/docs/store.md`](https://github.com/EasyIndie/EasyRelease/blob/main/docs/store.md)。
 
 ### 3.5 Android TV 轨道
 
