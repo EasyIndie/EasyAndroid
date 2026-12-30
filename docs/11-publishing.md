@@ -8,7 +8,7 @@
 | 渠道 | 产物 | 谁审核 | 能自动化到哪一步 |
 |---|---|---|---|
 | **A. GitHub Release** | APK(+ AAB) | 无 | 全自动:`release.sh` → tag → CI 构建 → 挂附件 |
-| **B. Google Play** | AAB | Google(1~7 天) | 构建 + 静态自检自动;上传/审核在 Play Console 人工 |
+| **B. Google Play** | AAB | Google(1~7 天) | 构建 + 静态自检 + AAB 上传/商店详情走 EasyRelease `play-publish`/`play-store-listing` 自动;App content 表单人工 |
 | **C. 国内商店** | APK | 各商店(1~7 天) | 构建 + 静态自检自动;上传/资质在各自后台人工 |
 
 > 机器能查的东西都收在 `tools/store-preflight.sh` 里了。它**不联网**,
