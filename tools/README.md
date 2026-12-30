@@ -576,3 +576,6 @@ Windows 那份固定跑在 **15037** 端口 —— 因为 `.wslconfig` 是 `netw
 Windows 原生环境没有这个问题(只有一个 adb,直接用默认端口)。
 
 详见 [../docs/02-adb-multi-device.md](../docs/02-adb-multi-device.md#-核心坑wsl2-mirrored-网络下只能有一个-adb-server)。
+
+| `play-publish.sh` | 上传 AAB 到 Google Play 轨道（委托 EasyRelease `play-publish`） |
+| `play-listing.sh` | 更新 Google Play 商店详情与图片（委托 EasyRelease `play-store-listing`） |

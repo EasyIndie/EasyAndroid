@@ -33,7 +33,7 @@ _gitpath_from_common(){ gitpath "$_REPO_DIR"; }
 # 基座只导出 _REPO_DIR(posix);这里给本脚本一个短名字。git 是原生程序,
 # 传路径前要过 gitpath —— 与 release.sh / release-apk.sh 一致。
 REPO="$(_gitpath_from_common)"
-EASYRELEASE_TAG="${EASYRELEASE_TAG:-android-v0.3.0}"
+EASYRELEASE_TAG="${EASYRELEASE_TAG:-android-v0.6.0}"
 EASYRELEASE_REPO_URL="${EASYRELEASE_REPO_URL:-https://github.com/EasyIndie/EasyRelease.git}"
 EASYRELEASE_CACHE="$REPO/.tmp/easyrelease"
 
